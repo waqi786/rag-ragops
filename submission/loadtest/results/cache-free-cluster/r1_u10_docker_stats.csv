@@ -1,0 +1,17 @@
+rag-ragops-gateway-1,0.37%,81.95MiB / 512MiB
+rag-ragops-generation-1,0.72%,47.5MiB / 512MiB
+rag-ragops-ingestion-worker-1,0.56%,257.5MiB / 1.5GiB
+rag-ragops-qdrant-node-2-1,3.09%,44.42MiB / 1GiB
+rag-ragops-qdrant-node-3-1,3.37%,43.52MiB / 1GiB
+rag-ragops-qdrant-node-1-1,2.43%,47.49MiB / 1GiB
+rag-ragops-embedding-2,1.82%,413.4MiB / 1.5GiB
+ragops-locust-runner,0.00%,31.16MiB / 7.645GiB
+rag-ragops-retrieval-1,0.51%,84.77MiB / 512MiB
+rag-ragops-api-gateway-1,0.00%,18.58MiB / 128MiB
+rag-ragops-grafana-1,0.25%,60.7MiB / 384MiB
+rag-ragops-promtail-1,1.97%,45.02MiB / 256MiB
+rag-ragops-prometheus-1,1.86%,63.15MiB / 512MiB
+rag-ragops-cadvisor-1,0.46%,37.37MiB / 256MiB
+rag-ragops-loki-1,1.90%,96.24MiB / 512MiB
+rag-ragops-redis-1,1.33%,5.203MiB / 192MiB
+rag-ragops-mock-llm-1,0.35%,38.14MiB / 512MiB

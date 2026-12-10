@@ -1,0 +1,30 @@
+{
+  "run_name": "chunk512_o20_k5",
+  "collection": "policies_c512_o20",
+  "top_k": 5,
+  "questions": 50,
+  "successful_responses": 50,
+  "failed_responses": 0,
+  "abstention": {
+    "precision": 1.0,
+    "recall": 0.6,
+    "tp": 6,
+    "fp": 0,
+    "tn": 40,
+    "fn": 4
+  },
+  "latency_s": {
+    "p50": 0.39963675000035437,
+    "p95": 0.42414232000082847,
+    "p99": 0.4391321750017232,
+    "mean": 0.35948192800045947
+  },
+  "server_stage_mean_ms": {
+    "embed_ms": 42.092,
+    "retrieve_ms": 8.6182,
+    "generate_ms": 342.1656818181818
+  },
+  "ragas": {
+    "status": "skipped (--skip-ragas)"
+  }
+}

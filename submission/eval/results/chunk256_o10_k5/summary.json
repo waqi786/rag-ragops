@@ -1,0 +1,30 @@
+{
+  "run_name": "chunk256_o10_k5",
+  "collection": "policies_c256_o10",
+  "top_k": 5,
+  "questions": 50,
+  "successful_responses": 50,
+  "failed_responses": 0,
+  "abstention": {
+    "precision": 1.0,
+    "recall": 0.5,
+    "tp": 5,
+    "fp": 0,
+    "tn": 40,
+    "fn": 5
+  },
+  "latency_s": {
+    "p50": 0.3998650500070653,
+    "p95": 0.4340254449984059,
+    "p99": 0.4407688789987878,
+    "mean": 0.369598602000915
+  },
+  "server_stage_mean_ms": {
+    "embed_ms": 45.8806,
+    "retrieve_ms": 9.7002,
+    "generate_ms": 339.6631111111111
+  },
+  "ragas": {
+    "status": "skipped (--skip-ragas)"
+  }
+}

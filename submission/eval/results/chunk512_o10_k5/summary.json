@@ -1,0 +1,30 @@
+{
+  "run_name": "chunk512_o10_k5",
+  "collection": "insurance_policies",
+  "top_k": 5,
+  "questions": 50,
+  "successful_responses": 50,
+  "failed_responses": 0,
+  "abstention": {
+    "precision": 1.0,
+    "recall": 0.6,
+    "tp": 6,
+    "fp": 0,
+    "tn": 40,
+    "fn": 4
+  },
+  "latency_s": {
+    "p50": 0.40790990000095917,
+    "p95": 0.4393840749908122,
+    "p99": 0.4463377469964325,
+    "mean": 0.3665981339980499
+  },
+  "server_stage_mean_ms": {
+    "embed_ms": 43.563,
+    "retrieve_ms": 9.5058,
+    "generate_ms": 345.94772727272726
+  },
+  "ragas": {
+    "status": "skipped (--skip-ragas)"
+  }
+}

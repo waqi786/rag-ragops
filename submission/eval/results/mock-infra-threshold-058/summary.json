@@ -1,0 +1,30 @@
+{
+  "run_name": "mock-infra-threshold-058",
+  "collection": "(default)",
+  "top_k": "(default)",
+  "questions": 50,
+  "successful_responses": 50,
+  "failed_responses": 0,
+  "abstention": {
+    "precision": 1.0,
+    "recall": 0.6,
+    "tp": 6,
+    "fp": 0,
+    "tn": 40,
+    "fn": 4
+  },
+  "latency_s": {
+    "p50": 0.3999640000110958,
+    "p95": 0.44663095499563493,
+    "p99": 0.45972065300229586,
+    "mean": 0.3636721140003647
+  },
+  "server_stage_mean_ms": {
+    "embed_ms": 43.7684,
+    "retrieve_ms": 8.7056,
+    "generate_ms": 343.1243181818182
+  },
+  "ragas": {
+    "status": "skipped (--skip-ragas)"
+  }
+}
