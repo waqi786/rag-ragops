@@ -1,0 +1,291 @@
+# Full stack. Start with: docker compose up --build -d
+# Scale a stateless service with: docker compose up -d --scale gateway=4
+name: rag-ragops
+
+x-app-env: &app-env
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  EMBEDDING_URL: http://embedding:8000
+  RETRIEVAL_URL: http://retrieval:8000
+  GENERATION_URL: http://generation:8000
+  QDRANT_URLS: http://qdrant-node-1:6333,http://qdrant-node-2:6333,http://qdrant-node-3:6333
+  COLLECTION_NAME: ${COLLECTION_NAME:-insurance_policies}
+  QDRANT_SHARD_NUMBER: ${QDRANT_SHARD_NUMBER:-3}
+  QDRANT_REPLICATION_FACTOR: ${QDRANT_REPLICATION_FACTOR:-2}
+  EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+  EMBEDDING_DIM: 384
+  EMBEDDING_THREADS: ${EMBEDDING_THREADS:-1}
+  CHUNK_SIZE_TOKENS: ${CHUNK_SIZE_TOKENS:-512}
+  CHUNK_OVERLAP_PCT: ${CHUNK_OVERLAP_PCT:-10}
+  TOP_K: ${TOP_K:-5}
+  SCORE_THRESHOLD: ${SCORE_THRESHOLD:-0.58}
+  REDIS_URL: ${REDIS_URL-redis://redis:6379/0}
+  LLM_BASE_URL: ${LLM_BASE_URL:-http://mock-llm:8000/v1}
+  LLM_API_KEY: ${LLM_API_KEY:-}
+  LLM_MODEL: ${LLM_MODEL:-mock-model}
+  LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-5}
+  LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-1}
+  LLM_PRICE_IN_PER_MTOK: ${LLM_PRICE_IN_PER_MTOK:-0}
+  LLM_PRICE_OUT_PER_MTOK: ${LLM_PRICE_OUT_PER_MTOK:-0}
+  HF_HOME: /models
+  TOKENIZERS_PARALLELISM: "false"
+
+x-healthcheck-py: &py-health
+  test: ["CMD", "curl", "-fsS", "http://localhost:8000/healthz"]
+  interval: 15s
+  timeout: 3s
+  retries: 5
+  start_period: 60s
+
+x-app-build: &app-build
+  context: .
+  dockerfile: docker/Dockerfile
+
+x-limits-small: &limits-small
+  limits: {cpus: "0.5", memory: 512M}
+
+x-limits-model: &limits-model
+  limits: {cpus: "1.0", memory: 1536M}
+
+services:
+  # ---------- Vector database: 3-node Qdrant cluster, sharded and replicated ----------
+  qdrant-node-1:
+    image: qdrant/qdrant:v1.12.4
+    environment:
+      QDRANT__CLUSTER__ENABLED: "true"
+    command: ["./qdrant", "--uri", "http://qdrant-node-1:6335"]
+    volumes:
+      - qdrant-cluster-data-1:/qdrant/storage
+    ports:
+      - "6333:6333"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 1G}
+
+  qdrant-node-2:
+    image: qdrant/qdrant:v1.12.4
+    environment:
+      QDRANT__CLUSTER__ENABLED: "true"
+    command: ["./qdrant", "--bootstrap", "http://qdrant-node-1:6335", "--uri", "http://qdrant-node-2:6335"]
+    volumes:
+      - qdrant-cluster-data-2:/qdrant/storage
+    depends_on: [qdrant-node-1]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 1G}
+
+  qdrant-node-3:
+    image: qdrant/qdrant:v1.12.4
+    environment:
+      QDRANT__CLUSTER__ENABLED: "true"
+    command: ["./qdrant", "--bootstrap", "http://qdrant-node-1:6335", "--uri", "http://qdrant-node-3:6335"]
+    volumes:
+      - qdrant-cluster-data-3:/qdrant/storage
+    depends_on: [qdrant-node-1]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: {cpus: "1.0", memory: 1G}
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 192M}
+
+  # ---------- Stateless online services (replicated) ----------
+  embedding:
+    build: *app-build
+    image: rag-ragops-app:latest
+    command: ["uvicorn", "app.services.embedding:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: embedding
+    volumes:
+      - hf-cache:/models
+    depends_on: [qdrant-node-1]
+    healthcheck: *py-health
+    deploy:
+      replicas: 2
+      resources: *limits-model
+    restart: unless-stopped
+
+  retrieval:
+    build: *app-build
+    image: rag-ragops-app:latest
+    command: ["uvicorn", "app.services.retrieval:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: retrieval
+    depends_on: [qdrant-node-1, qdrant-node-2, qdrant-node-3]
+    healthcheck: *py-health
+    deploy:
+      replicas: 2
+      resources: *limits-small
+    restart: unless-stopped
+
+  generation:
+    build: *app-build
+    image: rag-ragops-app:latest
+    command: ["uvicorn", "app.services.generation:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: generation
+    depends_on: [mock-llm]
+    healthcheck: *py-health
+    deploy:
+      replicas: 2
+      resources: *limits-small
+    restart: unless-stopped
+
+  gateway:
+    build: *app-build
+    image: rag-ragops-app:latest
+    command: ["uvicorn", "app.services.gateway:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: gateway
+    depends_on: [embedding, retrieval, generation, redis]
+    healthcheck: *py-health
+    deploy:
+      replicas: 2
+      resources: *limits-small
+    restart: unless-stopped
+
+  api-gateway:
+    image: nginx:1.27.4-alpine
+    volumes:
+      - ./deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "8080:8080"
+    depends_on: [gateway]
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 128M}
+
+  mock-llm:
+    build: *app-build
+    image: rag-ragops-app:latest
+    command: ["uvicorn", "app.services.mock_llm:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      SERVICE_NAME: mock-llm
+      MOCK_LLM_LATENCY_MS: ${MOCK_LLM_LATENCY_MS:-300}
+      MOCK_LLM_ERROR_RATE: ${MOCK_LLM_ERROR_RATE:-0}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    deploy:
+      resources: *limits-small
+    restart: unless-stopped
+
+  # ---------- Offline ingestion (separate from the online path) ----------
+  ingestion-worker:
+    build: *app-build
+    image: rag-ragops-app:latest
+    command: ["python", "-m", "app.ingestion.worker"]
+    environment:
+      <<: *app-env
+      SERVICE_NAME: ingestion-worker
+      INCOMING_DIR: /data/incoming
+      MANIFEST_DB: /data/state/manifest.db
+      INGEST_POLL_S: ${INGEST_POLL_S:-10}
+    volumes:
+      - ./data/sample:/data/incoming:ro
+      - ingest-state-cluster:/data/state
+      - hf-cache:/models
+    depends_on: [qdrant-node-1, qdrant-node-2, qdrant-node-3, embedding]
+    deploy:
+      replicas: 1
+      resources: *limits-model
+    restart: unless-stopped
+
+  # ---------- Monitoring and logging ----------
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --web.enable-lifecycle
+    volumes:
+      - ./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 512M}
+    restart: unless-stopped
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    privileged: true
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    deploy:
+      resources:
+        limits: {cpus: "0.3", memory: 256M}
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in .env}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on: [prometheus, loki]
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 384M}
+    restart: unless-stopped
+
+  loki:
+    image: grafana/loki:3.2.1
+    command: ["-config.file=/etc/loki/loki-config.yml"]
+    volumes:
+      - ./deploy/loki/loki-config.yml:/etc/loki/loki-config.yml:ro
+      - loki-data:/loki
+    ports:
+      - "3100:3100"
+    deploy:
+      resources:
+        limits: {cpus: "0.5", memory: 512M}
+    restart: unless-stopped
+
+  promtail:
+    image: grafana/promtail:3.2.1
+    command: ["-config.file=/etc/promtail/promtail-config.yml"]
+    volumes:
+      - ./deploy/promtail/promtail-config.yml:/etc/promtail/promtail-config.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on: [loki]
+    deploy:
+      resources:
+        limits: {cpus: "0.3", memory: 256M}
+    restart: unless-stopped
+
+volumes:
+  qdrant-cluster-data-1:
+  qdrant-cluster-data-2:
+  qdrant-cluster-data-3:
+  hf-cache:
+  ingest-state-cluster:
+  prometheus-data:
+  grafana-data:
+  loki-data:

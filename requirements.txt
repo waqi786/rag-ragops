@@ -1,0 +1,13 @@
+# Runtime dependencies for every service image. These are the exact versions
+# the test suite was run against. torch is installed from the CPU wheel index
+# in docker/Dockerfile (see the torch line there).
+fastapi==0.166.0
+uvicorn==0.56.0
+pydantic==2.14.4
+httpx==0.29.0
+qdrant-client==1.12.1
+pypdf==7.3.1
+prometheus-client==0.26.0
+sentence-transformers==6.3.0
+transformers==5.27.0
+redis==8.2.0

@@ -1,0 +1,20 @@
+# Secrets and local settings: never commit
+.env
+.vscode/launch.json.local
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Runtime state and outputs
+logs/
+data/state/
+data/qdrant_local/
+data/raw/*
+!data/raw/README.md
+eval/results/
+loadtest/results/
+*.zip

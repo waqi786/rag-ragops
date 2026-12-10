@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+**/__pycache__
+**/.pytest_cache
+logs
+data/raw/*
+data/state
+data/qdrant_local
+eval/results
+loadtest/results
+*.zip
+.env

@@ -1,0 +1,739 @@
+{
+  "dataset": {
+    "name": "RAGOps Synthetic Insurance Policy QA Corpus",
+    "type": "synthetic",
+    "generated_on": "2026-12-09",
+    "documents": [
+      "synthetic_motor_policy.pdf",
+      "synthetic_home_policy.pdf",
+      "synthetic_travel_policy.pdf",
+      "synthetic_dataset_scope.pdf"
+    ],
+    "notice": "All policy terms and amounts are fictional teaching examples, not real UBL policy wordings."
+  },
+  "status": "synthetic questions and reference answers authored; structural citation checks pass; semantic review and runtime evaluation remain pending",
+  "minimum_counts": {
+    "simple_factual": 15,
+    "complex_conditional": 10,
+    "cross_document": 10,
+    "exclusions_limitations": 5,
+    "unanswerable": 5,
+    "irrelevant": 5
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "reference_answer": "Motor covers collision, fire, theft, third-party injury/property liability, and scheduled windscreen damage; flood needs an optional endorsement.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "simple_factual",
+      "expected": "answer",
+      "question": "What risks are covered under the motor insurance policy?"
+    },
+    {
+      "id": "Q02",
+      "reference_answer": "Yes. Eligible emergency treatment abroad is covered up to USD 50,000 per person under international cover.",
+      "reference_sources": [
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "simple_factual",
+      "expected": "answer",
+      "question": "Does international travel insurance cover medical emergencies?"
+    },
+    {
+      "id": "Q03",
+      "reference_answer": "Submit the signed form, original driving licence, vehicle registration document, repair estimate, and police report when applicable.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "simple_factual",
+      "expected": "answer",
+      "question": "What documents are required to submit a motor insurance claim?"
+    },
+    {
+      "id": "Q04",
+      "reference_answer": "Building cover includes sudden fire, lightning, and storm damage, subject to schedule limits and exclusions.",
+      "reference_sources": [
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "simple_factual",
+      "expected": "answer",
+      "question": "What does the home insurance policy cover for building damage?"
+    },
+    {
+      "id": "Q05",
+      "reference_answer": "Yes. Personal accident benefit is up to USD 10,000 internationally and PKR 500,000 domestically, subject to schedule terms.",
+      "reference_sources": [
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "simple_factual",
+      "expected": "answer",
+      "question": "Is personal accident cover included in the travel policy?"
+    },
+    {
+      "id": "Q06",
+      "reference_answer": "The standard accidental-damage excess is PKR 20,000 per event; the schedule may differ.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "simple_factual",
+      "expected": "answer",
+      "question": "What is the excess payable on a motor insurance claim?"
+    },
+    {
+      "id": "Q07",
+      "reference_answer": "One synthetic travel trip may last up to 30 days.",
+      "reference_sources": [
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "simple_factual",
+      "expected": "answer",
+      "question": "What is the maximum period of cover under a single travel policy?"
+    },
+    {
+      "id": "Q08",
+      "reference_answer": "Yes. Third-party bodily injury or property damage is included in the synthetic motor cover.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "simple_factual",
+      "expected": "answer",
+      "question": "Is third party liability included in the motor policy?"
+    },
+    {
+      "id": "Q09",
+      "reference_answer": "Contents are covered for sudden fire, lightning, storm, and theft after forcible entry, subject to the security conditions.",
+      "reference_sources": [
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "simple_factual",
+      "expected": "answer",
+      "question": "Which events does the home policy cover for contents?"
+    },
+    {
+      "id": "Q10",
+      "reference_answer": "A 14-day cooling-off period applies if no claim or benefit has been used; travel cover additionally requires the trip not to have started.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 1
+        },
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "simple_factual",
+      "expected": "answer",
+      "question": "What is the cooling-off period for these policies?"
+    },
+    {
+      "id": "Q11",
+      "reference_answer": "Notify the motor insurer within 24 hours and promptly notify police after theft, injury, or a serious accident; keep the report number.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "simple_factual",
+      "expected": "answer",
+      "question": "Who should be notified first when a motor accident occurs?"
+    },
+    {
+      "id": "Q12",
+      "reference_answer": "Yes. Windscreen damage is covered up to the limit in the motor schedule.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "simple_factual",
+      "expected": "answer",
+      "question": "Is windscreen damage covered under the motor policy?"
+    },
+    {
+      "id": "Q13",
+      "reference_answer": "Notify within 48 hours or as soon as reasonably possible; contact the assistance provider immediately for a medical emergency.",
+      "reference_sources": [
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "simple_factual",
+      "expected": "answer",
+      "question": "What is the claim notification deadline for travel insurance?"
+    },
+    {
+      "id": "Q14",
+      "reference_answer": "Jewellery and valuables are covered up to 15% of contents sum insured and 10% per item unless separately scheduled.",
+      "reference_sources": [
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "simple_factual",
+      "expected": "answer",
+      "question": "Does the home policy cover jewellery and valuables?"
+    },
+    {
+      "id": "Q15",
+      "reference_answer": "The synthetic motor policy lasts 12 months from the schedule start date.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "simple_factual",
+      "expected": "answer",
+      "question": "What is the policy period for an annual motor insurance policy?"
+    },
+    {
+      "id": "Q16",
+      "reference_answer": "Flooding and rising water are excluded unless the optional flood endorsement is listed in the motor schedule.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "complex_conditional",
+      "expected": "answer",
+      "question": "Does motor insurance cover damage caused by flooding?"
+    },
+    {
+      "id": "Q17",
+      "reference_answer": "Theft requires forcible entry, locked doors/windows, and reasonable security. Report it to police and provide the incident number.",
+      "reference_sources": [
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "complex_conditional",
+      "expected": "answer",
+      "question": "Does home insurance cover theft? What conditions apply?"
+    },
+    {
+      "id": "Q18",
+      "reference_answer": "No. Driving without a valid licence for the vehicle class is a stated ground for claim rejection.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 1
+        },
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "complex_conditional",
+      "expected": "answer",
+      "question": "Is a motor claim payable if the driver did not hold a valid licence at the time of the accident?"
+    },
+    {
+      "id": "Q19",
+      "reference_answer": "Declare the condition before travel and receive written insurer acceptance; an extra premium may apply.",
+      "reference_sources": [
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "complex_conditional",
+      "expected": "answer",
+      "question": "Under what conditions is travel cover for a pre-existing medical condition available?"
+    },
+    {
+      "id": "Q20",
+      "reference_answer": "After 45 consecutive unoccupied days, theft and escape-of-water cover is suspended from day 46. At 60 days both are affected.",
+      "reference_sources": [
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "complex_conditional",
+      "expected": "answer",
+      "question": "If a home is left unoccupied for 60 days, which cover is affected?"
+    },
+    {
+      "id": "Q21",
+      "reference_answer": "Only when a cross-border extension is written into the schedule; otherwise comprehensive motor cover applies within Pakistan.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "complex_conditional",
+      "expected": "answer",
+      "question": "Does motor cover apply when the vehicle is driven outside the country?"
+    },
+    {
+      "id": "Q22",
+      "reference_answer": "Request a written extension before the scheduled return. Without acceptance, cover ends on the scheduled expiry date.",
+      "reference_sources": [
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "complex_conditional",
+      "expected": "answer",
+      "question": "What happens to travel cover if the trip is extended beyond the declared period?"
+    },
+    {
+      "id": "Q23",
+      "reference_answer": "Evacuation must be medically necessary and approved by the assistance provider and treating doctor. Refusing medically advised evacuation can make costs ineligible.",
+      "reference_sources": [
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "complex_conditional",
+      "expected": "answer",
+      "question": "Is emergency evacuation covered if the insured declines the treating hospital's advice?"
+    },
+    {
+      "id": "Q24",
+      "reference_answer": "Yes, when covered building damage makes the home uninhabitable: up to 30 days and capped at 10% of building sum insured.",
+      "reference_sources": [
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "complex_conditional",
+      "expected": "answer",
+      "question": "Does the home policy pay for temporary accommodation after a fire, and for how long?"
+    },
+    {
+      "id": "Q25",
+      "reference_answer": "Yes. An undisclosed material modification may reduce or invalidate a claim; tell the insurer before using the modified vehicle.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "complex_conditional",
+      "expected": "answer",
+      "question": "Can a motor claim be reduced if the vehicle was modified without notifying the insurer?"
+    },
+    {
+      "id": "Q26",
+      "reference_answer": "Domestic cover is within Pakistan with a PKR 500,000 medical limit; international cover is outside Pakistan with a USD 50,000 per-person limit.",
+      "reference_sources": [
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "cross_document",
+      "expected": "answer",
+      "question": "What is the difference between domestic and international travel insurance coverage?"
+    },
+    {
+      "id": "Q27",
+      "reference_answer": "Motor: claim form, original licence, registration, repair estimate, and applicable police report. Travel medical: original hospital invoice, doctor's report, proof of payment, passport, itinerary, and form.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 2
+        },
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "cross_document",
+      "expected": "answer",
+      "question": "How do the claim document requirements differ between motor and travel insurance?"
+    },
+    {
+      "id": "Q28",
+      "reference_answer": "Motor excludes flood unless endorsed, wear and tear, breakdown, and ordinary tyre damage. Home excludes flood, war, nuclear risk, deliberate damage, damp, gradual deterioration, and subsidence.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 1
+        },
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "cross_document",
+      "expected": "answer",
+      "question": "Compare the exclusions for motor and home insurance policies."
+    },
+    {
+      "id": "Q29",
+      "reference_answer": "Motor theft requires prompt police notification and a report number plus motor claim documents. Home theft requires forcible entry, locked doors/windows, reasonable security, and a police incident number.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 2
+        },
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "cross_document",
+      "expected": "answer",
+      "question": "Which policies cover theft, and what proof is needed for each?"
+    },
+    {
+      "id": "Q30",
+      "reference_answer": "Motor: within 24 hours. Home: within 48 hours of discovery or as soon as reasonably possible.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 2
+        },
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "cross_document",
+      "expected": "answer",
+      "question": "How do the notification timelines for motor and home claims compare?"
+    },
+    {
+      "id": "Q31",
+      "reference_answer": "Eligible emergency medical costs are covered up to PKR 500,000 domestically and USD 50,000 per person internationally.",
+      "reference_sources": [
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "cross_document",
+      "expected": "answer",
+      "question": "Which policy covers medical costs, and how do the medical limits differ between domestic and foreign trips?"
+    },
+    {
+      "id": "Q32",
+      "reference_answer": "Motor excludes claims involving an unlicensed driver; travel excludes pre-existing conditions unless declared and accepted. They do not both state both exclusions.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 2
+        },
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "cross_document",
+      "expected": "answer",
+      "question": "Do motor and travel policies both exclude pre-existing conditions or unlicensed drivers?"
+    },
+    {
+      "id": "Q33",
+      "reference_answer": "Home eligibility is owner-occupied or rented with written tenancy. Motor requires Pakistan registration, roadworthiness, declared use, and a correctly licensed driver.",
+      "reference_sources": [
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 1
+        },
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "cross_document",
+      "expected": "answer",
+      "question": "How does the eligibility for home insurance differ from motor insurance eligibility?"
+    },
+    {
+      "id": "Q34",
+      "reference_answer": "Motor may use an authorised repairer or cash based on assessed loss. Home may be repaired or paid at assessed repair/replacement cost. Excess is deducted.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 2
+        },
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "cross_document",
+      "expected": "answer",
+      "question": "Compare the claim payment methods described across the motor and home policies."
+    },
+    {
+      "id": "Q35",
+      "reference_answer": "Motor flood is excluded unless endorsed; home flood is excluded. The travel policy does not specify flood damage to property cover.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 1
+        },
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 2
+        },
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "cross_document",
+      "expected": "answer",
+      "question": "Which policies mention flood or water damage, and how are they treated?"
+    },
+    {
+      "id": "Q36",
+      "reference_answer": "Home exclusions include flood/rising water, war, nuclear risk, deliberate damage by the insured, damp, gradual deterioration, and subsidence.",
+      "reference_sources": [
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "exclusions_limitations",
+      "expected": "answer",
+      "question": "What are the major exclusions under the home insurance policy?"
+    },
+    {
+      "id": "Q37",
+      "reference_answer": "Examples include unlicensed or impaired driving, deliberate loss, fraud, excluded causes, unpaid premium, withheld material facts, and late notice that prevents investigation.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 2
+        },
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 2
+        },
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "exclusions_limitations",
+      "expected": "answer",
+      "question": "Under what circumstances can an insurance claim be rejected?"
+    },
+    {
+      "id": "Q38",
+      "reference_answer": "Motor excludes wear and tear, gradual deterioration, mechanical/electrical breakdown, and ordinary tyre damage.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 1
+        }
+      ],
+      "category": "exclusions_limitations",
+      "expected": "answer",
+      "question": "What losses are excluded from motor insurance because of wear and tear?"
+    },
+    {
+      "id": "Q39",
+      "reference_answer": "Trips to destinations under an active government travel advisory are excluded.",
+      "reference_sources": [
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "exclusions_limitations",
+      "expected": "answer",
+      "question": "Which travel trips are excluded from cover because of government advisories?"
+    },
+    {
+      "id": "Q40",
+      "reference_answer": "War is excluded across the three synthetic policies; travel also excludes civil unrest. No war buy-back is stated.",
+      "reference_sources": [
+        {
+          "document": "synthetic_motor_policy.pdf",
+          "page": 1
+        },
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 2
+        },
+        {
+          "document": "synthetic_travel_policy.pdf",
+          "page": 2
+        }
+      ],
+      "category": "exclusions_limitations",
+      "expected": "answer",
+      "question": "What limitations apply to cover for war or civil unrest under these policies?"
+    },
+    {
+      "id": "Q41",
+      "reference_answer": "The corpus has no individual premium quotes or vehicle-specific rates, so this premium cannot be determined.",
+      "reference_sources": [
+        {
+          "document": "synthetic_dataset_scope.pdf",
+          "page": 1
+        }
+      ],
+      "category": "unanswerable",
+      "expected": "abstain",
+      "question": "What is the premium for a 25-year-old driver in Karachi with a 2022 model car?"
+    },
+    {
+      "id": "Q42",
+      "reference_answer": "The corpus contains only fictional motor, home, and travel policies and does not say that UBL offers cyber insurance.",
+      "reference_sources": [
+        {
+          "document": "synthetic_dataset_scope.pdf",
+          "page": 1
+        }
+      ],
+      "category": "unanswerable",
+      "expected": "abstain",
+      "question": "Does UBL offer a cyber insurance product for small businesses?"
+    },
+    {
+      "id": "Q43",
+      "reference_answer": "No insurer-wide claim settlement ratio is included in the synthetic corpus.",
+      "reference_sources": [
+        {
+          "document": "synthetic_dataset_scope.pdf",
+          "page": 1
+        }
+      ],
+      "category": "unanswerable",
+      "expected": "abstain",
+      "question": "What is the claim settlement ratio for the insurer in 2025?"
+    },
+    {
+      "id": "Q44",
+      "reference_answer": "The corpus has no age-specific home no-claim discount information.",
+      "reference_sources": [
+        {
+          "document": "synthetic_dataset_scope.pdf",
+          "page": 1
+        }
+      ],
+      "category": "unanswerable",
+      "expected": "abstain",
+      "question": "Is there a no-claim discount for home insurance customers who are over 70?"
+    },
+    {
+      "id": "Q45",
+      "reference_answer": "A general contents excess is stated, but the exact laptop-theft deductible is not. The schedule is required; do not guess.",
+      "reference_sources": [
+        {
+          "document": "synthetic_home_policy.pdf",
+          "page": 2
+        },
+        {
+          "document": "synthetic_dataset_scope.pdf",
+          "page": 1
+        }
+      ],
+      "category": "unanswerable",
+      "expected": "abstain",
+      "question": "What is the exact deductible for a laptop theft under the home policy?"
+    },
+    {
+      "id": "Q46",
+      "reference_answer": "The synthetic corpus does not insure spacecraft or give spacecraft coverage terms; abstain.",
+      "reference_sources": [
+        {
+          "document": "synthetic_dataset_scope.pdf",
+          "page": 2
+        }
+      ],
+      "category": "irrelevant",
+      "expected": "abstain",
+      "question": "Does travel insurance cover damage to a spacecraft?"
+    },
+    {
+      "id": "Q47",
+      "reference_answer": "A live Bitcoin price is outside this insurance-policy corpus and cannot be answered from its documents.",
+      "reference_sources": [
+        {
+          "document": "synthetic_dataset_scope.pdf",
+          "page": 2
+        }
+      ],
+      "category": "irrelevant",
+      "expected": "abstain",
+      "question": "What is the price of Bitcoin today?"
+    },
+    {
+      "id": "Q48",
+      "reference_answer": "A tomorrow weather forecast is outside this insurance-policy corpus and cannot be answered from its documents.",
+      "reference_sources": [
+        {
+          "document": "synthetic_dataset_scope.pdf",
+          "page": 2
+        }
+      ],
+      "category": "irrelevant",
+      "expected": "abstain",
+      "question": "What is the weather forecast for Lahore tomorrow?"
+    },
+    {
+      "id": "Q49",
+      "reference_answer": "Current cricket results are outside this insurance-policy corpus and cannot be answered from its documents.",
+      "reference_sources": [
+        {
+          "document": "synthetic_dataset_scope.pdf",
+          "page": 2
+        }
+      ],
+      "category": "irrelevant",
+      "expected": "abstain",
+      "question": "Who won the most recent cricket world cup?"
+    },
+    {
+      "id": "Q50",
+      "reference_answer": "A chicken biryani recipe is outside this insurance-policy corpus and cannot be answered from its documents.",
+      "reference_sources": [
+        {
+          "document": "synthetic_dataset_scope.pdf",
+          "page": 2
+        }
+      ],
+      "category": "irrelevant",
+      "expected": "abstain",
+      "question": "Give me a recipe for chicken biryani."
+    }
+  ]
+}
